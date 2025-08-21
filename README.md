@@ -1,4 +1,4 @@
-# dotnet-apm-hw
+# DotNet Hello World
 
 This project contains DOT-NET Hello world function instrumented with NR source code and supporting files for a serverless application that you can deploy with the SAM CLI. It includes the following files and folders.
 
