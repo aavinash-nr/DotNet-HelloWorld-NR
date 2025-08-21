@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Sample SAM Template for dotnet-apm-hw
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 512
+
+Resources:
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function 
+    Properties:
+      FunctionName: DotnetAPMHwProdFunctionTest
+      Description: "A Hello World Lambda function to test New Relic APM for .NET"
+      CodeUri: ./src/HelloWorld/
+      Handler: HelloWorld::HelloWorld.Function::FunctionHandler
+      Runtime: dotnet8
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Environment:
+        Variables:
+          CORECLR_PROFILER_PATH: /opt/lib/newrelic-dotnet-agent/libNewRelicProfiler.so
+          NEW_RELIC_EXTENSION_SEND_FUNCTION_LOGS: 'true'
+          NEW_RELIC_LOG_CONSOLE: '1'
+          NEW_RELIC_PRIMARY_APPLICATION_ID: 'your-nr-account-id'
+          NEW_RELIC_LAMBDA_EXTENSION_ENABLED: 'true'
+          NEW_RELIC_LICENSE_KEY: your-license-key 
+          CORECLR_NEWRELIC_HOME: /opt/lib/newrelic-dotnet-agent
+          NEW_RELIC_ACCOUNT_ID: 'your-nr-account-id'
+          NEW_RELIC_TRUSTED_ACCOUNT_KEY: 'your-nr-account-id'
+          NEW_RELIC_EXTENSION_SEND_EXTENSION_LOGS: 'true'
+          NEW_RELIC_LOG_ENABLED: '1'
+          NEW_RELIC_SERVERLESS_MODE_ENABLED: 'true'
+          NEW_RELIC_LAMBDA_HANDLER: HelloWorld::HelloWorld.Function::FunctionHandler
+          NEWRELIC_LOG_LEVEL: INFO
+          NEW_RELIC_EXTENSION_LOG_LEVEL: info
+          CORECLR_PROFILER: '{36032161-FFC0-4B61-B559-F6C5D41BAE5A}'
+          CORECLR_ENABLE_PROFILING: '1'
+      Layers: 
+        - arn:aws:lambda:us-east-1:451483290750:layer:NewRelicDotnet:26
+     
+
+Outputs:
+  HelloWorldFunction:
+    Description: "Hello World Lambda Function ARN"
+    Value: !GetAtt HelloWorldFunction.Arn
+  HelloWorldFunctionIamRole:
+    Description: "Implicit IAM Role created for Hello World function"
+    Value: !GetAtt HelloWorldFunctionRole.Arn
